@@ -1,0 +1,11 @@
+import { useContext } from "react";
+import { TenantContext } from "./tenant-context";
+import type { TenantConfig } from "@/types/tenant";
+
+export function useTenant(): TenantConfig {
+  const context = useContext(TenantContext);
+  if (!context) {
+    throw new Error("useTenant must be used within TenantProvider");
+  }
+  return context;
+}
